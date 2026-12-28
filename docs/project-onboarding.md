@@ -240,11 +240,16 @@ openspec/agent/project-rules.md
 openspec/agent/profiles/（5 个 Agent Profile）
 openspec/agent/custom-skills/manifest.yaml
 openspec/agent/skills/（Kit 公共 Skill 快照，内容变化时刷新前备份到 agent/skills.backup/）
+openspec/.gitignore（忽略 agent/skills.backup/ 与 agent/custom-skills/*/local/ 本地凭证文件）
 ```
 
 `AGENTS.md` 不在此列：它每次执行都会被 `AGENTS.base.md` + `agent/project-rules.md` 重建，
 需要长期保留的手工内容必须包在 `<!-- project-custom:begin -->` 与 `<!-- project-custom:end -->`
 之间，重建时原样保留在文件末尾。`CLAUDE.md` / `CODEBUDDY.md` / `CODEX.md` 仅在缺失时创建，已存在则跳过。
+
+> 若 `openspec/` 是独立 Git 仓库且缺失 `.gitignore`（早于本模板种入的项目），
+> 请手工补齐并确认 `git status` 不含 `agent/skills.backup/` 与任何 `local/` 凭证文件；
+> 自定义 Skill 的凭证本地文件（如 api-verification 的 token）禁止入库。
 
 日常需求执行步骤、rules / project-context / project-rules 编写建议，参见：
 

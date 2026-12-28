@@ -1,0 +1,5 @@
+# setup-agent 刷新公共 Skill 前的自动备份，不入库
+agent/skills.backup/
+
+# 项目自定义 Skill 的本地凭证/环境文件（如 api-verification 的 token），不入库
+agent/custom-skills/*/local/
